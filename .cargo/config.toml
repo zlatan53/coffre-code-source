@@ -1,3 +1,5 @@
-# CRT statique : coffre.exe marche sans installer Visual C++.
+# - CRT statique : coffre.exe marche sans installer Visual C++.
+# - DEPENDENTLOADFLAG 0x800 : les DLL de Windows viennent de System32, jamais du dossier de
+#   l'exécutable (Téléchargements, pour l'installateur).
 [target.x86_64-pc-windows-msvc]
-rustflags = ["-C", "target-feature=+crt-static"]
+rustflags = ["-C", "target-feature=+crt-static", "-C", "link-arg=/DEPENDENTLOADFLAG:0x800"]
