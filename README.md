@@ -12,6 +12,38 @@ un certificat payant : Windows peut afficher « Windows a protégé votre ordina
 Désinstaller (Paramètres de Windows, Applications installées) ne touche pas au coffre : les fichiers
 restent chiffrés dans `%USERPROFILE%\Coffre`.
 
+## Compiler soi-même
+
+Pour ne pas dépendre de l'installateur tout fait. Il faut Windows 10 ou 11, plusieurs Go libres et un peu de patience.
+
+1. Installer les outils, une seule fois, dans PowerShell (Rust, Git et le compilateur C++ de Microsoft) :
+
+   ```powershell
+   winget install -e --id Rustlang.Rustup
+   winget install -e --id Git.Git
+   winget install -e --id Microsoft.VisualStudio.BuildTools --override "--passive --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
+   ```
+
+2. Fermer PowerShell, le rouvrir, puis récupérer le code :
+
+   ```powershell
+   git clone https://github.com/zlatan53/coffre-code-source.git
+   cd coffre-code-source
+   ```
+
+3. Compiler, puis lancer l'installateur obtenu :
+
+   ```powershell
+   cargo build --locked --profile dist -p coffre
+   Copy-Item target\dist\coffre.exe target\dist\CoffreSetup.exe
+   .\target\dist\CoffreSetup.exe
+   ```
+
+Si Rust est déjà installé : `rustup update` (version 1.96 au moins). Pour mettre à jour Coffre : `git pull`, puis l'étape 3.
+
+Le « Contrôle intelligent des applications » de Windows 11, s'il est activé, peut aussi bloquer un programme compilé
+sur le PC, car il n'est pas signé.
+
 ## Développer
 
 - Lancer : `cargo run --release`
