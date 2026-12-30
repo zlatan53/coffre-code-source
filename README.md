@@ -32,3 +32,8 @@ de verrouillage automatique. Un seul exécutable : nommé `CoffreSetup.exe`, il 
   « Remettre à sa place » fait l'inverse, sans jamais écraser un fichier existant.
 - Effacement simple : un logiciel de récupération peut parfois retrouver un original effacé.
 - HEIC et vidéos : stockés, mais sans aperçu. 1 Go maximum par fichier.
+
+## Licence
+
+[GPL-3.0](LICENSE) : tu peux utiliser, modifier et partager ce code ; une version modifiée que tu distribues
+doit rester sous la même licence, avec son code source.
